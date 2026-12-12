@@ -11,15 +11,30 @@
 <main>
 <nav><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="data-sources.html" aria-current="page">Data Sources</a></nav>
 <h1>Data Sources</h1>
-<p class="meta"><strong>Sacramento Now</strong> · Last updated: December 2, 2026</p>
+<p class="meta"><strong>Sacramento Now</strong> · Last updated: December 11, 2026</p>
 <p>Sacramento Now presents public civic development and infrastructure information for the incorporated City of Sacramento. Information is retrieved from government open-data and geographic services and may be incomplete, delayed, corrected, or changed by the source agency.</p>
 
 <h2>City of Sacramento</h2>
 <ul>
 <li><a href="https://www.cityofsacramento.gov/information-technology/gis/data">City of Sacramento GIS Open Data</a> — public GIS datasets and mapping services.</li>
-<li><a href="https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataPolicy.pdf">City of Sacramento Open Data Policy (PDF)</a> — the City's published open-data policy.</li>
+<li><a href="https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataPolicy.pdf">City of Sacramento Open Data Policy (PDF)</a> · <a href="https://www.cityofsacramento.gov/content/dam/portal/it/gis/open-data/OpenDataTermsOfUse.pdf">City of Sacramento Open Data Terms of Use (PDF)</a> — the City's published open-data policy.</li>
 <li><a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PWCIP_Poly/FeatureServer/0">Public Works Capital Improvement Program polygon service</a> — public project geography used for eligible roadway improvement records.</li>
 <li><a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/PWCIP_Line/FeatureServer/2">Public Works Capital Improvement Program line service</a> — queried as a source, but line features are currently excluded from eligible roadway display when roadway classification cannot be verified.</li>
+</ul>
+
+<h2>Building permits</h2>
+<p>Sacramento Now loads eligible City of Sacramento building-permit records from two current-year Open Data tables (no geometry on the tables themselves). Map coordinates are attached later via parcel / address enrichment.</p>
+<ul>
+<li><a href="https://data.cityofsacramento.org/datasets/sacramento::issued-building-permits-current-year/about">Issued Building Permits — Current Year</a> — issued permits for the current calendar year from the City Building Division (table; monthly publisher updates). Layer query: <a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitIssued_CurrentYear/FeatureServer/0/query">BldgPermitIssued_CurrentYear FeatureServer query</a>.</li>
+<li><a href="https://data.cityofsacramento.org/datasets/applied-building-permits-current-year/explore">Applied Building Permits — Current Year</a> — permit applications for the current calendar year from the City Building Division (table; monthly publisher updates). Layer query: <a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/BldgPermitApplied_CurrentYear/FeatureServer/0/query">BldgPermitApplied_CurrentYear FeatureServer query</a>.</li>
+</ul>
+<p>Fields the app requests (identical on Applied and Issued): OBJECTID, Type, Sub_Type, Category, Application, Rpt_Status, Status_Date, Current_Status, Parcel_No, Address, Site_Location, ZIP, House_Count, Project_Sq_Ft, Habitable_Sq_Ft, Valuation, Activity_Code, Council_Dist, Comm_Plan_Area, Work_Desc, Project_Name. The app does not request Contractor, applicant/owner names, phone numbers, email addresses, or Inspection_District.</p>
+
+<h2>Neighborhoods, addresses, and parcels</h2>
+<ul>
+<li><a href="https://data.cityofsacramento.org/datasets/49f20f1612ae4f0a9292eb65f8bd4013_0">City of Sacramento Neighborhoods</a> — official City neighborhood polygons used for Neighborhood Explorer and for assigning eligible projects that already have verified coordinates. Layer query: <a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhoods/FeatureServer/0/query">Neighborhoods FeatureServer query</a>. Fields requested: OBJECTID, NAME, Shape__Area.</li>
+<li><a href="https://data-sacramentocounty.opendata.arcgis.com/datasets/sacramentocounty::parcels/about">Sacramento County Parcels</a> — parcel centroids joined from permit Parcel_No (APN) where JURISDICTION = 'SACRAMENTO' (primary map-coordinate enrichment). Layer query: <a href="https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Parcels/FeatureServer/0/query">Parcels FeatureServer query</a>. Fields requested: APN, JURISDICTION.</li>
+<li><a href="https://data.cityofsacramento.org/datasets/sacramento::all-addresses/about">City of Sacramento All Addresses</a> — primary-address centroids used only when County parcels return no city-jurisdiction match (fallback enrichment). Layer query: <a href="https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/All_Addresses/FeatureServer/2/query">All_Addresses FeatureServer query</a>. Fields requested: APN, APN_NODASH, ISPRIMARY.</li>
 </ul>
 
 <h2>Sacramento County</h2>
